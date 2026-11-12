@@ -445,9 +445,13 @@ Posts multiple samples in one request to `POST /api/v1/{token}/telemetry/batch` 
 - `examples/OfflineBuffer_mqtt/OfflineBuffer_mqtt.ino`
 - Queues readings in RAM/LittleFS while MQTT is down, flushes with original `ts` after reconnect.
 
+### `Provision_https` (preferred factory path)
+- `examples/Provision_https/` — see **`README.md`** there for the full workflow
+- Same firmware for every board. Tenant **Devices → Provisioning key** (+ optional **Name prefix** `meter001…` and **Default profile**). First air: `POST /api/v1/devices/provision` → unique `deviceToken` in NVS (`ac_prov`). Plan/license limits apply. Idempotent per `hardwareId`. Not board-verified yet.
+
 ### `Claim_https`
 - `examples/Claim_https/Claim_https.ino`
-- HTTPS claim-code handoff with root CA; stores `deviceToken` in NVS. Prefer this over `esp32-claim` (plain HTTP).
+- HTTPS claim-code handoff with root CA; stores `deviceToken` in NVS. Lab / one-off path. Prefer `Provision_https` for fleets.
 
 ### `DeepSleep_http`
 - `examples/DeepSleep_http/DeepSleep_http.ino`

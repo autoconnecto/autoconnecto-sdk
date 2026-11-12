@@ -4,6 +4,16 @@ This document describes the end-to-end device lifecycle implied by the current S
 
 ## Confirmed SDK lifecycle
 
+### 0) Obtain a device token (onboarding)
+
+Before MQTT/telemetry, the board needs a unique `deviceToken`.
+
+**Preferred (fleet):** `examples/Provision_https` — one tenant provisioning key+secret in shared firmware; board sends stable `hardwareId` to `POST /api/v1/devices/provision`; platform creates the device (plan/license limit) and returns the token. Store in NVS namespace `ac_prov`. Name/profile come from the request or tenant Provisioning key defaults (name prefix + default profile). See that example’s `README.md`.
+
+**Lab / one-off:** `examples/Claim_https` — claim-code handoff.
+
+**Manual:** create the device in the app and paste the token into `secrets.h` for MQTT examples.
+
 ### 1) Configure
 
 Device code provides `SDKConfig` including:

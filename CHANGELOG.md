@@ -4,6 +4,10 @@ This repository ships the **Autoconnecto Arduino SDK** (`src/`, `examples/`), an
 
 Library Manager users receive tagged releases (`vX.Y.Z`) of the Arduino library. Python and Raspberry Pi examples track the same git history.
 
+## v1.8.9
+
+- `examples/Provision_https`: full README (name prefix, default profile, NVS, API contract), configurable `PROVISION_API_BASE`, clearer `secrets.h.example`. Documented in `README.md` examples list and `DEVICE_LIFECYCLE.md` §0. Code review + static only — not board-verified.
+
 ## v1.7.101
 
 - Python `device_state.on_attribute_update` echoes CLIENT confirm only for handled keys (`channel1`–`4`, `volume`, `limitVoltage*`). Unknown keys (e.g. `lorawan.dev_eui`) are ignored.
