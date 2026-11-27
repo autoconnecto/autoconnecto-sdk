@@ -7,7 +7,9 @@
 //   Same telemetry keys as BasicTelemetry_mqtt, without calling the
 //   AutoconnectoSDK class (plain HTTPS). Install the AutoconnectoSDK
 //   Arduino library anyway so `AutoconnectoIsrgRoots.h` resolves.
-//   Uses POST /api/v1/:deviceToken/telemetry.
+//   Uses POST /api/v1/:deviceToken/telemetry with a **flat** JSON body
+//   (e.g. {"temperature":24.5}). The API also accepts
+//   {"payload":{...}} and unwraps it; prefer flat.
 //
 // NOTE
 //   Raspberry Pi mirrors of these examples live under `raspberrypi/`.
