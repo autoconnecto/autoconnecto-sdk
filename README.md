@@ -38,9 +38,12 @@ The Autoconnecto SDK connects your ESP32 to the Autoconnecto IoT platform. Once 
 
 ### STM32 (Arduino core)
 
-If your users start on STM32 boards, begin with the Arduino-core path here:
+Same MQTT topic contract via an STM32 Arduino core (starter path, not a second binary SDK):
 
-- `stm32/README.md`
+- `extras/stm32/README.md` — Arduino-core quick start  
+- `extras/stm32/arduino/examples/BasicTelemetry_mqtt/` — starter sketch  
+- `extras/stm32/cubeide/README.md` — production CubeIDE notes  
+- Docs: [Compatible hardware](https://docs.autoconnecto.in/devices/compatible-hardware.html)
 
 ### Linux SBC / gateways (Debian/Ubuntu/OpenWrt/x86)
 
@@ -51,6 +54,7 @@ Installable Python client (MQTT/HTTPS + GPIO; same cloud contract as ESP32) - **
 - `raspberrypi/README.md` - examples mirroring ESP32 sketch names
 - Docs: [Linux SBC quick start](https://docs.autoconnecto.in/guide/linux-sbc-quickstart.html)
 - `examples/integrations/` - gateway/webhook scripts (curl, Python, ChirpStack/TTN)
+- `../tools/edge-gateway/` - **site Edge Gateway** (local MQTT plain/TLS + disk queue + optional cloud flush + local thresholds + LAN controls). Not on each MCU. Device-side buffer remains `examples/OfflineBuffer_mqtt`.
 
 ### Other MCU families (docs)
 
