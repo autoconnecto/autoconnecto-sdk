@@ -1,13 +1,17 @@
-# Autoconnecto Arduino SDK
+# Autoconnecto Device SDK (ESP32 · Raspberry Pi · STM32)
 
-**ESP32 MQTT / HTTPS client** for the [Autoconnecto](https://www.autoconnecto.in/) IoT platform (India): telemetry, shared and client attributes, RPC, and OTA.
+**On-premise and hosted industrial IoT (IIoT)** client paths for the [Autoconnecto](https://www.autoconnecto.in/) platform (India): MQTT / HTTPS telemetry, shared and client attributes, RPC, OTA, **Modbus** via gateway examples, time-series on **TimescaleDB** in the cloud/on-prem stack.
 
-- Quick path: [ESP32 MQTT on the site](https://www.autoconnecto.in/esp32-mqtt) - [Docs quick start](https://docs.autoconnecto.in/guide/esp32-quickstart.html)
+Keywords buyers search: **Modbus**, **Raspberry Pi**, **STM32**, **ESP32 MQTT**, **TimescaleDB**, **On-Premise IIoT**, SCADA Design Board, Edge Console, Plant OEE.
+
+- Quick path: [ESP32 MQTT on the site](https://www.autoconnecto.in/esp32-mqtt) · [Docs quick start](https://docs.autoconnecto.in/guide/esp32-quickstart.html) · [Compatible hardware](https://www.autoconnecto.in/compatible-hardware) · [Compare Autoconnecto](https://www.autoconnecto.in/compare)
 - [Arduino Library Manager](https://docs.arduino.cc/libraries/autoconnectosdk/): search **AutoconnectoSDK**
 - [PlatformIO Registry](https://registry.platformio.org/libraries/autoconnecto/AutoconnectoSDK): `lib_deps = autoconnecto/AutoconnectoSDK`
+- Python package **`autoconnecto`** for Raspberry Pi / Linux SBC gateways — see `python/` and [Linux SBC quick start](https://docs.autoconnecto.in/guide/linux-sbc-quickstart.html)
+- STM32 Arduino-core starter — see `extras/stm32/`
 
 **Version:** 1.7.79  
-**Platform:** Autoconnecto IoT  
+**Platform:** Autoconnecto IoT (hosted + on-prem Connected)  
 **Tested board:** ESP32 (ESP32 Arduino core). This is the only architecture in `library.properties`. HTTPS example sketches for ESP8266 and Pico W exist in the repo but have not been run on those boards.
 **Transport:** MQTT over WSS (primary) / MQTTS (fallback)
 
