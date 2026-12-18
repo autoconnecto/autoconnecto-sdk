@@ -15,6 +15,19 @@ Copy `env.example` values from:
 
 Legacy type URLs (`/api/v1/integrations/{chirpstack|ttn|generic}/telemetry`) still work and resolve the tenant’s default active integration of that type when one exists. Named Hub URLs use `/api/v1/integrations/i/{integrationId}/telemetry`.
 
+## AMQP (on-prem broker only)
+
+Public cloud does not expose AMQP. On a private install:
+
+```bash
+pip install pika
+export AMQP_URL='amqp://user:pass@broker-host:5672/%2F'
+export DEVICE_TOKEN=your-device-token
+python amqp_publish_telemetry.py
+```
+
+Exchange `autoconnecto`, routing key `devices.<token>.telemetry`, JSON body same as MQTT. See Check connectivity → AMQP in the app.
+
 ## Generic webhook
 
 Forward any JSON telemetry from your system to Autoconnecto.

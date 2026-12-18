@@ -4,6 +4,19 @@ This repository ships the **Autoconnecto Arduino SDK** (`src/`, `examples/`), an
 
 Library Manager users receive tagged releases (`vX.Y.Z`) of the Arduino library. Python and Raspberry Pi examples track the same git history.
 
+## Unreleased
+
+(none)
+
+## v1.8.10
+
+- Examples aligned to Platform 2.0: `EXAMPLES_MATRIX.md`, pick-by-job README index.
+- `BasicTelemetry_coaps`, `ClimateFleet_mqtt`, `EnergyFleet_mqtt`.
+- `WidgetCoverage_mqtt` publishes `active_power_kw_total` alias; `esp32-claim` deprecated (`DEPRECATED.md`).
+- `examples/integrations/amqp_publish_telemetry.py` for on-prem AMQP; Edge LAN MQTT note in matrix.
+- `library.properties` / `library.json` → **1.8.10**.
+- CoAPS / fleet sketches: **Blocked (founder: no board)** — Code review + static only — not board-verified.
+
 ## v1.8.9
 
 - `examples/Provision_https`: full README (name prefix, default profile, NVS, API contract), configurable `PROVISION_API_BASE`, clearer `secrets.h.example`. Documented in `README.md` examples list and `DEVICE_LIFECYCLE.md` §0. Code review + static only — not board-verified.
