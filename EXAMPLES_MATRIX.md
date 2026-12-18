@@ -1,51 +1,50 @@
 # SDK examples vs Platform (alignment)
 
 **As of:** 18 Dec 2026 (Asia/Calcutta)  
-**SDK library:** `library.properties` **1.8.9** (Arduino Library Manager)  
+**SDK library:** `library.properties` **1.8.10**  
 **Platform:** **2.0.30** (AIC)  
 
-The Arduino library is intentionally **MQTT + HTTPS (+ OTA/RPC/attrs)**. Newer platform ingest paths (CoAPS, AMQP, Edge local MQTT) are covered by **standalone examples** or docs — not every path needs a change inside `AutoconnectoSDK` class.
+The Arduino library is intentionally **MQTT + HTTPS (+ OTA/RPC/attrs)**. CoAPS, AMQP, and Edge LAN MQTT are covered by **standalone examples / docs**.
 
-## Covered well (keep; refresh docs when contracts move)
+## Covered
 
 | Platform capability | Example(s) |
 |---------------------|------------|
 | MQTTS / WSS telemetry | `BasicTelemetry_mqtt`, `AllFunctionTest_*` |
 | HTTPS telemetry | `BasicTelemetry_http`, `TelemetryBatch_http` |
+| CoAPS (DTLS PSK) | `BasicTelemetry_coaps` |
+| ClimateFleet / EnergyFleet P4 keys | `ClimateFleet_mqtt`, `EnergyFleet_mqtt` |
 | Shared + client attributes | `SwitchControl_*`, `Attributes_*` |
-| RPC + command log path | `RPCCommands_*`, `BoardSelfTest_mqtt` |
-| OTA fw/sw | `OtaFirmwareUpdate_mqtt`, `OtaSoftwareUpdate_mqtt`, `OtaHealthCheck_mqtt` |
-| Fleet provision (preferred) | `Provision_https` |
-| Lab claim QR | `Claim_https` (prefer over legacy `esp32-claim`) |
-| LTE PPP | `BasicTelemetry_lte_ppp_mqtt`, `AllFunctionTest_lte_ppp_mqtt` |
-| Offline buffer / reconnect | `OfflineBuffer_mqtt`, `WatchdogReconnect_mqtt`, `BoardSelfTest` B8 |
-| Widget / Solution keys (partial) | `Generator_Monitoring_mqtt`, `Machine_Runtime_mqtt`, `GpsTracker_mqtt`, `WidgetCoverage_mqtt` |
-| Modbus/OPC gateway scripts | `examples/integrations/*` |
-| ESP-IDF (separate tree) | `extras/esp-idf/*` (when merged) |
+| RPC + command log | `RPCCommands_*`, `BoardSelfTest_mqtt` |
+| OTA fw/sw | `Ota*` |
+| Fleet provision | `Provision_https` |
+| Lab claim | `Claim_https` (`esp32-claim` **deprecated**) |
+| LTE PPP | `*_lte_ppp_mqtt` |
+| Offline / reconnect | `OfflineBuffer_mqtt`, `WatchdogReconnect_mqtt`, B8 |
+| Widget palette | `WidgetCoverage_mqtt` (+ EnergyFleet `active_power_kw_total` alias) |
+| Modbus/OPC scripts | `examples/integrations/*` |
+| AMQP (on-prem) | `examples/integrations/amqp_publish_telemetry.py` |
+| ESP-IDF | `extras/esp-idf/*` |
 | STM32 Arduino templates | `extras/stm32/*` |
 
-## Gaps / stale (priority)
+## Board verify
 
-| # | Gap | Platform today | Action |
-|---|-----|----------------|--------|
-| 1 | **CoAPS** not on `main` README path | Check connectivity → CoAP 5684/5686 | Land `BasicTelemetry_coaps` + docs (wave 1) |
-| 2 | **EnergyFleet / ClimateFleet** native MQTT keys | Solutions P4 + Modbus P1 | Add `EnergyFleet_mqtt`, `ClimateFleet_mqtt` (wave 1) |
-| 3 | README **version** says 1.7.79 | library 1.8.9 | Fix (wave 1) |
-| 4 | Legacy `esp32-claim` (plain HTTP) | Prefer `Claim_https` | Deprecate in README; keep folder for old links |
-| 5 | **Edge** store-and-forward | Edge Console / local MQTT | Doc-only pointer to Edge package — not an ESP32 Arduino rewrite |
-| 6 | **AMQP** ingest | Check connectivity AMQP tab | Doc + optional tiny script later — not core Arduino |
-| 7 | Diagnostics strip keys | Overview health keys | Already in BasicTelemetry; call out in DIAGNOSTICS.md |
-| 8 | Raspberry Pi parity | Python package | Mirror CoAPS? low priority; MQTT/HTTP already mirrored |
-| 9 | Library Manager release | Platform 2.x features | Tag after wave 1 lands + smoke on board |
+| Item | Status |
+|------|--------|
+| CoAPS `BasicTelemetry_coaps` | **Blocked (founder: no board)** this ship — Code review + static only — not board-verified |
+| Energy/Climate MQTT sketches | Code review + static only — not board-verified |
+| Core MQTT/attrs/RPC/OTA | Existing BOARD_VERIFY rows; re-run when library behaviour changes |
 
-## Explicitly out of SDK class (by design)
+## Edge note (device side)
 
-- Cloud Modbus master (DR154) — platform + DTU, not ESP32 SDK
-- Remote serial debug, native CAN/BLE — product deferred
-- Full mobile dashboard editor — FE product
+Point the board MQTT host at the **Edge box LAN IP**, port **`18883`** (default), with the same Autoconnecto **device token**. Edge store-and-forward owns the WAN; the sketch stays a normal MQTT client. Without a site box, use `OfflineBuffer_mqtt` on the ESP32 alone. Docs: customer guide **Edge offline gateway**.
 
-## Wave plan
+## Waves
 
-1. **Wave 1 (this branch):** CoAPS example on path, Energy/Climate MQTT key sketches, README version + matrix, docs links.  
-2. **Wave 2:** README examples index cleanup; deprecate `esp32-claim` hard; WidgetCoverage keys vs EnergyFleet naming; board-verify CoAPS when board available.  
-3. **Wave 3:** Optional AMQP publish script; Edge device-side “publish to local broker” note; Library Manager tag.
+1. **Done:** CoAPS, Climate/Energy P4, README version, matrix  
+2. **Done:** Pick-by-job index, `esp32-claim` DEPRECATED.md, WidgetCoverage EnergyFleet alias  
+3. **Done:** AMQP script, Edge note, library **1.8.10** tag  
+
+## Out of SDK class
+
+Cloud Modbus master (DR154), Edge protocol pollers, CAN/BLE, remote debug, mobile dashboard editor.

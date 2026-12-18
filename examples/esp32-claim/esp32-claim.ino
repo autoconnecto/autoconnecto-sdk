@@ -1,3 +1,4 @@
+// DEPRECATED — use examples/Claim_https (TLS + NVS). See DEPRECATED.md.
 // Claim-code handoff (legacy plain HTTP). Prefer examples/Claim_https for TLS.
 // The QR and this sketch hold the code, not the device token.
 // Not board-verified. Poll until a person claims the code, then store the token.

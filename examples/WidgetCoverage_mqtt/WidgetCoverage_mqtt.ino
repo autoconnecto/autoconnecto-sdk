@@ -15,6 +15,9 @@
 // KEYS (telemetry unless noted)
 //   Charts/gauges: temperature, humidity, active_power_kw, voltage_l1n,
 //                  current_l1, level_pct, battery_pct, rssi_dbm
+//   EnergyFleet alias: active_power_kw_total (= active_power_kw)
+//     Full EnergyFleet / ClimateFleet contracts: EnergyFleet_mqtt,
+//     ClimateFleet_mqtt (dedicated sketches).
 //   Plant:         motor_speed_rpm, valve_position_pct
 //   Controls SHARED→CLIENT: channel1–4, volume, limitVoltage1–3
 //   RPC:           ping, set_channel_state / relay_set
@@ -132,7 +135,9 @@ void loop() {
     StaticJsonDocument<512> reading;
     reading["temperature"] = (float)random(18, 42);
     reading["humidity"] = (float)random(30, 90);
-    reading["active_power_kw"] = (float)random(5, 100);
+    const float activeKw = (float)random(5, 100);
+    reading["active_power_kw"] = activeKw;
+    reading["active_power_kw_total"] = activeKw; // EnergyFleet widget key
     reading["voltage_l1n"] = (float)random(210, 250);
     reading["current_l1"] = (float)random(1, 40);
     reading["level_pct"] = (float)random(10, 100);
@@ -142,7 +147,7 @@ void loop() {
     reading["valve_position_pct"] = (float)random(0, 100);
     // AllFunctionTest-compatible aliases
     reading["current"] = reading["current_l1"];
-    reading["power"] = reading["active_power_kw"].as<float>() * 1000.0f;
+    reading["power"] = activeKw * 1000.0f;
     reading["voltage1"] = reading["voltage_l1n"];
     reading["voltage2"] = reading["voltage_l1n"];
     reading["voltage3"] = reading["voltage_l1n"];
