@@ -12,17 +12,10 @@
 #include <Preferences.h>
 #endif
 
-// Arduino-ESP32 4.0 (ESP-IDF 6 / Mbed TLS 4) removed legacy mbedtls_sha256_* APIs
-// and the public <mbedtls/sha256.h> include path. Prefer the core Hash library.
-#if __has_include(<SHA2Builder.h>)
-#include <SHA2Builder.h>
-#define AC_OTA_SHA_SHA2BUILDER 1
-#elif __has_include(<mbedtls/sha256.h>)
-#include <mbedtls/sha256.h>
-#define AC_OTA_SHA_MBEDTLS 1
-#else
-#error "Autoconnecto OTA needs SHA-256 (SHA2Builder.h on Arduino-ESP32 4.x, or mbedtls/sha256.h on 3.x)"
-#endif
+// Portable SHA-256: Arduino-ESP32 4.0 removed public mbedtls/sha256.h, and
+// core Hash (SHA2Builder.h) is not on the include path when this library
+// compiles as a dependency (CI + Board Manager).
+#include "AcSha256.h"
 
 extern "C" {
 #include <esp_ota_ops.h>
@@ -52,38 +45,11 @@ String urlEncode(const String& s) {
   return out;
 }
 
-#if defined(AC_OTA_SHA_SHA2BUILDER)
-SHA256Builder g_sha;
-#else
-mbedtls_sha256_context g_sha;
-#endif
+AcSha256 g_sha;
 
-inline void shaBegin() {
-#if defined(AC_OTA_SHA_SHA2BUILDER)
-  g_sha.begin();
-#else
-  mbedtls_sha256_init(&g_sha);
-  mbedtls_sha256_starts(&g_sha, 0);
-#endif
-}
-
-inline void shaUpdate(const uint8_t* data, size_t len) {
-#if defined(AC_OTA_SHA_SHA2BUILDER)
-  g_sha.add(data, len);
-#else
-  mbedtls_sha256_update(&g_sha, data, len);
-#endif
-}
-
-inline void shaFinish(uint8_t out[32]) {
-#if defined(AC_OTA_SHA_SHA2BUILDER)
-  g_sha.calculate();
-  g_sha.getBytes(out);
-#else
-  mbedtls_sha256_finish(&g_sha, out);
-  mbedtls_sha256_free(&g_sha);
-#endif
-}
+inline void shaBegin() { acSha256Init(&g_sha); }
+inline void shaUpdate(const uint8_t* data, size_t len) { acSha256Update(&g_sha, data, len); }
+inline void shaFinish(uint8_t out[32]) { acSha256Final(&g_sha, out); }
 
 }  // namespace
 
