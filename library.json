@@ -1,6 +1,6 @@
 {
     "name":  "AutoconnectoSDK",
-    "version":  "1.8.10",
+    "version":  "1.8.11",
     "description":  "ESP32 MQTT and HTTPS IoT client for Autoconnecto (India): telemetry, shared and client attributes, RPC, and OTA firmware. Arduino and PlatformIO.",
     "keywords":  [
                      "esp32",
