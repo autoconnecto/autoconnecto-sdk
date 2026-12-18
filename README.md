@@ -6,10 +6,11 @@
 - [Arduino Library Manager](https://docs.arduino.cc/libraries/autoconnectosdk/): search **AutoconnectoSDK**
 - [PlatformIO Registry](https://registry.platformio.org/libraries/autoconnecto/AutoconnectoSDK): `lib_deps = autoconnecto/AutoconnectoSDK`
 
-**Version:** 1.7.79  
-**Platform:** Autoconnecto IoT  
+**Version:** 1.8.9  
+**Platform:** Autoconnecto IoT (cloud app tracks separately, e.g. Platform 2.0.x)  
 **Tested board:** ESP32 (ESP32 Arduino core). This is the only architecture in `library.properties`. HTTPS example sketches for ESP8266 and Pico W exist in the repo but have not been run on those boards.
-**Transport:** MQTT over WSS (primary) / MQTTS (fallback)
+**Transport:** MQTT over WSS (primary) / MQTTS (fallback). Standalone examples also cover **HTTPS** and **CoAPS** (not inside the Arduino class).  
+**Alignment:** see [`EXAMPLES_MATRIX.md`](EXAMPLES_MATRIX.md) for examples vs current Platform capabilities.
 
 **Source & updates:** [github.com/autoconnecto/autoconnecto-sdk](https://github.com/autoconnecto/autoconnecto-sdk). Releases are tagged `vX.Y.Z`.
 
@@ -387,11 +388,16 @@ Naming: each example has an **MQTT** variant (`*_mqtt`, uses `AutoconnectoSDK`) 
 
 **Credentials:** every sketch folder has `secrets.h.example`. Copy it to `secrets.h` (gitignored), fill Wi-Fi / token / APN / claim code / fleet tokens as needed, and never commit `secrets.h`.
 
-### `BasicTelemetry_mqtt` / `BasicTelemetry_http`
+### `BasicTelemetry_mqtt` / `BasicTelemetry_http` / `BasicTelemetry_coaps`
 - MQTT: `examples/BasicTelemetry_mqtt/BasicTelemetry_mqtt.ino`
 - HTTPS: `examples/BasicTelemetry_http/BasicTelemetry_http.ino`
+- CoAPS: `examples/BasicTelemetry_coaps/` — DTLS PSK (default UDP **5686**; prefer **5684** when the stack supports DTLS 1.3). Not part of the Arduino MQTT class. See example README.
 
-Start here. Sends the same telemetry (and HTTPS sends the same periodic client health attributes). No shared-attribute control, no RPC.
+Start here. Sends the same telemetry keys (and MQTT/HTTPS send periodic client health attributes). No shared-attribute control, no RPC.
+
+### `ClimateFleet_mqtt` / `EnergyFleet_mqtt`
+- `examples/ClimateFleet_mqtt/` — `temperature`, `humidity` (Solutions → ClimateFleet / P4 native MQTT)
+- `examples/EnergyFleet_mqtt/` — voltage / current / Hz / kW / energy keys (Solutions → EnergyFleet / P4). Full Modbus map remains AVH + DR154 (P1).
 
 ### `Generator_Monitoring_mqtt`
 - `examples/Generator_Monitoring_mqtt/Generator_Monitoring_mqtt.ino`
@@ -452,6 +458,7 @@ Posts multiple samples in one request to `POST /api/v1/{token}/telemetry/batch` 
 ### `Claim_https`
 - `examples/Claim_https/Claim_https.ino`
 - HTTPS claim-code handoff with root CA; stores `deviceToken` in NVS. Lab / one-off path. Prefer `Provision_https` for fleets.
+- Legacy: `examples/esp32-claim/` (plain HTTP) — **deprecated**; use `Claim_https`.
 
 ### `DeepSleep_http`
 - `examples/DeepSleep_http/DeepSleep_http.ino`
