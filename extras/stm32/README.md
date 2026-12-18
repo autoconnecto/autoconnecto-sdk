@@ -64,13 +64,16 @@ If your STM32 TLS stack requires a single root, include **both** ISRG roots or t
 4. Add subscriptions for shared attributes + RPC and implement the same keys used by ESP32 examples:
    - `channel1..channel4`, `volume`, `limitVoltage1..3`
 
-## Arduino template example
+## Arduino template examples
 
-There is a **template sketch** (not part of Arduino Library Manager indexing) here:
+These sketches are **templates** (not Arduino Library Manager indexed). Wire each to your STM32 core’s network + TLS + MQTT libraries (Ethernet/WiFi stack differs per board).
 
-- `stm32/arduino/examples/BasicTelemetry_mqtt/BasicTelemetry_mqtt.ino`
+| Sketch | Purpose |
+|--------|---------|
+| `stm32/arduino/examples/BasicTelemetry_mqtt/BasicTelemetry_mqtt.ino` | Publish sample telemetry JSON on `devices/{token}/telemetry` |
+| `stm32/arduino/examples/AttributesHealth_mqtt/AttributesHealth_mqtt.ino` | Publish optional health keys on `devices/{token}/attributes/client` (`wifiRSSI`, `freeHeap`, `uptime`, `sdkVersion`) |
 
-You must wire it to your STM32 core’s network + TLS + MQTT libraries (Ethernet/WiFi stack differs per board).
+Match the ESP32 [BasicTelemetry_mqtt](../../examples/BasicTelemetry_mqtt) key names so one dashboard and the platform Overview diagnostics strip work across boards.
 
 ## Arduino-core limitations (important)
 
