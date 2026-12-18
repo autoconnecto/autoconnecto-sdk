@@ -36,11 +36,19 @@ The Autoconnecto SDK connects your ESP32 to the Autoconnecto IoT platform. Once 
 
 ## Other hardware targets
 
+### ESP-IDF (ESP32 native — not Arduino)
+
+Same MQTT/HTTPS device contract as the Arduino library, as **ESP-IDF projects** (separate from Library Manager):
+
+- `extras/esp-idf/README.md`
+- Examples: `basic_telemetry_mqtt`, `attributes_health_mqtt`, `basic_telemetry_https`
+- Prefer Arduino `examples/` for the fastest first reading; use IDF when your product already builds with ESP-IDF
+
 ### STM32 (Arduino core)
 
 If your users start on STM32 boards, begin with the Arduino-core path here:
 
-- `stm32/README.md`
+- `extras/stm32/README.md`
 
 ### Linux SBC / gateways (Debian/Ubuntu/OpenWrt/x86)
 
@@ -386,6 +394,8 @@ See **[CONNECTIVITY.md](CONNECTIVITY.md)** for HTTP batch, gateway relay, generi
 Naming: each example has an **MQTT** variant (`*_mqtt`, uses `AutoconnectoSDK`) and, where applicable, an **HTTPS** variant (`*_http`, device-token REST only - no SDK calls). HTTPS sketches still **install the AutoconnectoSDK library** so they can `#include <AutoconnectoIsrgRoots.h>` for the shared TLS bundle. The sketch folder name matches the `.ino` basename (Arduino IDE rule). Pairs share the **same telemetry and attribute keys** so one dashboard layout can be used for either transport.
 
 **Credentials:** every sketch folder has `secrets.h.example`. Copy it to `secrets.h` (gitignored), fill Wi-Fi / token / APN / claim code / fleet tokens as needed, and never commit `secrets.h`.
+
+**ESP-IDF (not Arduino):** see [`extras/esp-idf/`](extras/esp-idf/README.md) for MQTTS / HTTPS starter projects with the same keys and topics.
 
 ### `BasicTelemetry_mqtt` / `BasicTelemetry_http`
 - MQTT: `examples/BasicTelemetry_mqtt/BasicTelemetry_mqtt.ino`

@@ -1,0 +1,2 @@
+# Lean defaults — set Wi-Fi + token in menuconfig (Autoconnecto menu).
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
