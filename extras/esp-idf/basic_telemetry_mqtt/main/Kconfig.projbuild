@@ -1,0 +1,34 @@
+menu "Autoconnecto"
+
+config AC_WIFI_SSID
+    string "WiFi SSID"
+    default "YOUR_WIFI_SSID"
+    help
+        Station SSID.
+
+config AC_WIFI_PASSWORD
+    string "WiFi password"
+    default "YOUR_WIFI_PASSWORD"
+    help
+        Station password.
+
+config AC_DEVICE_TOKEN
+    string "Device token"
+    default "YOUR_DEVICE_TOKEN"
+    help
+        Autoconnecto device token (MQTT username and client id).
+
+config AC_MQTT_URI
+    string "MQTT broker URI"
+    default "mqtts://mqtt.autoconnecto.in:8883"
+    help
+        MQTTS URI. Do not use app.autoconnecto.in as the broker.
+
+config AC_TELEMETRY_INTERVAL_MS
+    int "Telemetry interval (ms)"
+    default 35000
+    range 5000 86400000
+    help
+        Free plan stores at most one reading every 30s; 35s is plan-safe.
+
+endmenu

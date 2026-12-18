@@ -18,7 +18,8 @@ Aliases accepted by the app strip: `wifi_rssi` / `rssi`, `free_heap`, `uptime_s`
 
 ## Reference sketches
 
-- ESP32: `examples/BasicTelemetry_mqtt` already publishes the first four keys every 30s.
+- ESP32 Arduino: `examples/BasicTelemetry_mqtt` already publishes the first four keys every 30s.
+- ESP-IDF: `extras/esp-idf/attributes_health_mqtt`
 - STM32 Arduino template: `extras/stm32/arduino/examples/AttributesHealth_mqtt`
 
 Customer guide: docs `devices/device-diagnostics.md`.

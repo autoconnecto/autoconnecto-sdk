@@ -37,11 +37,19 @@ The Autoconnecto SDK connects your ESP32 to the Autoconnecto IoT platform. Once 
 
 ## Other hardware targets
 
+### ESP-IDF (ESP32 native — not Arduino)
+
+Same MQTT/HTTPS device contract as the Arduino library, as **ESP-IDF projects** (separate from Library Manager):
+
+- `extras/esp-idf/README.md`
+- Examples: `basic_telemetry_mqtt`, `attributes_health_mqtt`, `basic_telemetry_https`
+- Prefer Arduino `examples/` for the fastest first reading; use IDF when your product already builds with ESP-IDF
+
 ### STM32 (Arduino core)
 
 If your users start on STM32 boards, begin with the Arduino-core path here:
 
-- `stm32/README.md`
+- `extras/stm32/README.md`
 
 ### Linux SBC / gateways (Debian/Ubuntu/OpenWrt/x86)
 
@@ -387,6 +395,8 @@ See **[CONNECTIVITY.md](CONNECTIVITY.md)** for HTTP batch, gateway relay, generi
 **Credentials:** every sketch folder has `secrets.h.example` → copy to `secrets.h` (gitignored). Never commit secrets.
 
 **Alignment:** [`EXAMPLES_MATRIX.md`](EXAMPLES_MATRIX.md) · **ESP-IDF:** [`extras/esp-idf/`](extras/esp-idf/README.md) · **STM32:** [`extras/stm32/`](extras/stm32/README.md)
+
+**ESP-IDF (not Arduino):** see [`extras/esp-idf/`](extras/esp-idf/README.md) for MQTTS / HTTPS starter projects with the same keys and topics.
 
 ### Pick by job
 

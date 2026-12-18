@@ -1,0 +1,26 @@
+menu "Autoconnecto"
+
+config AC_WIFI_SSID
+    string "WiFi SSID"
+    default "YOUR_WIFI_SSID"
+
+config AC_WIFI_PASSWORD
+    string "WiFi password"
+    default "YOUR_WIFI_PASSWORD"
+
+config AC_DEVICE_TOKEN
+    string "Device token"
+    default "YOUR_DEVICE_TOKEN"
+
+config AC_API_HOST
+    string "API host"
+    default "api.autoconnecto.in"
+    help
+        Do not use app.autoconnecto.in — that is the web app host.
+
+config AC_TELEMETRY_INTERVAL_MS
+    int "Telemetry interval (ms)"
+    default 35000
+    range 5000 86400000
+
+endmenu

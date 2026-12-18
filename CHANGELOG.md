@@ -6,7 +6,7 @@ Library Manager users receive tagged releases (`vX.Y.Z`) of the Arduino library.
 
 ## Unreleased
 
-(none)
+- `extras/esp-idf/`: ESP-IDF examples (separate from Arduino) — `basic_telemetry_mqtt`, `attributes_health_mqtt`, `basic_telemetry_https`. Same topics/HTTPS path as Arduino. Documented in root `README.md`. Code review + static only — not board-verified.
 
 ## v1.8.12
 
