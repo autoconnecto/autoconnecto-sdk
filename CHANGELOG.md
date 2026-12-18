@@ -8,9 +8,14 @@ Library Manager users receive tagged releases (`vX.Y.Z`) of the Arduino library.
 
 (none)
 
+## v1.8.12
+
+- OTA checksum: portable `AcSha256` (no mbedtls / Hash include-path dependency). Compiles on Arduino-ESP32 **4.0.0** when this library is built as a dependency.
+- CI: pin matrix to `3.3.2` + explicit `4.0.0` cells (avoid floating `latest`).
+
 ## v1.8.11
 
-- OTA checksum hashing: Arduino-ESP32 **4.0** (`latest`) dropped legacy `mbedtls/sha256.h`. Use core `SHA2Builder` / `SHA256Builder` when present; keep mbedtls path on 3.x. Fixes Arduino Compile CI on `core: latest`.
+- Attempted OTA SHA via `SHA2Builder`; Hash headers are not visible when the SDK compiles as a library — superseded by **1.8.12**.
 
 ## v1.8.10
 

@@ -30,8 +30,10 @@ jobs:
               - examples/TelemetryBatch_mqtt
               - examples/WatchdogReconnect_mqtt
               - examples/OtaFirmwareUpdate_mqtt
+          # Pin a known 3.x for broad coverage; also exercise Board Manager 4.0.0
+          # (package "latest" as of Dec 2026) so OTA SHA-256 stays green there.
           - fqbn: esp32:esp32:esp32
-            core: latest
+            core: "3.3.2"
             sketches: |
               - examples/BasicTelemetry_mqtt
               - examples/BasicTelemetry_http
@@ -50,13 +52,18 @@ jobs:
               - examples/OtaSoftwareUpdate_mqtt
               - examples/BasicTelemetry_lte_ppp_mqtt
               - examples/AllFunctionTest_lte_ppp_mqtt
+          - fqbn: esp32:esp32:esp32
+            core: "4.0.0"
+            sketches: |
+              - examples/BasicTelemetry_mqtt
+              - examples/OtaFirmwareUpdate_mqtt
           - fqbn: esp32:esp32:esp32c3
-            core: latest
+            core: "4.0.0"
             sketches: |
               - examples/BasicTelemetry_mqtt
               - examples/OtaFirmwareUpdate_mqtt
           - fqbn: esp32:esp32:esp32s3
-            core: latest
+            core: "4.0.0"
             sketches: |
               - examples/BasicTelemetry_mqtt
               - examples/OtaFirmwareUpdate_mqtt
