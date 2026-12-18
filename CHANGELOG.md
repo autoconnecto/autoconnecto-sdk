@@ -7,6 +7,7 @@ Library Manager users receive tagged releases (`vX.Y.Z`) of the Arduino library.
 ## Unreleased
 
 - `extras/esp-idf/`: ESP-IDF examples (separate from Arduino) — `basic_telemetry_mqtt`, `attributes_health_mqtt`, `basic_telemetry_https`. Same topics/HTTPS path as Arduino. Documented in root `README.md`. Code review + static only — not board-verified.
+- CI: ESP32-C3 + Arduino-ESP32 **4.0.0** OTA cell uses `PartitionScheme=huge_app` (default app slot overflows with TLS+OTA). Note on `OtaFirmwareUpdate_mqtt`.
 
 ## v1.8.12
 
