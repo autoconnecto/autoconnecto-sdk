@@ -16,8 +16,10 @@
 
 #include <WiFi.h>
 #include <AutoconnectoSDK.h>
-// Copy secrets.h.example → secrets.h (gitignored). Do not put real Wi‑Fi or tokens in this .ino.
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 
 AutoconnectoSDK sdk;
 
@@ -387,7 +389,6 @@ void setup() {
   SDKConfig config;
 
   // ---- WiFi ----
-  // Prefer secrets.h. If WIFI_SSID is still the placeholder, join the network
   // already stored on the board (NVS) so a wrong example SSID cannot brick field tests.
   if (String(WIFI_SSID) == "YOUR_WIFI_SSID") {
     WiFi.mode(WIFI_STA);

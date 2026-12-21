@@ -31,8 +31,10 @@
 // =============================================================
 
 #include <AutoconnectoSDK.h>
-// Copy secrets.h.example → secrets.h (gitignored) and fill Wi‑Fi + device token.
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 
 AutoconnectoSDK sdk;
 

@@ -17,7 +17,10 @@
 #include <AutoconnectoSDK.h>
 #include <OtaUpdate.h>
 #include <ArduinoJson.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "your-ssid"
+#define WIFI_PASSWORD "your-password"
+#define DEVICE_TOKEN "your-device-token"
 
 // Leave the new image PENDING_VERIFY until markValidAfterHealthyCheck().
 // Without this, the chip marks the image valid as soon as the download ends.

@@ -35,7 +35,23 @@
 #include <time.h>
 #include <AutoconnectoIsrgRoots.h>
 #include <math.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+// Optional: override API host (defaults in sketch if unset).
+// #ifndef API_HOST
+// #define API_HOST "api.autoconnecto.in"
+// #endif
+#define FLEET_TOKEN_1 "REPLACE_WITH_TOKEN_1"
+#define FLEET_TOKEN_2 "REPLACE_WITH_TOKEN_2"
+#define FLEET_TOKEN_3 "REPLACE_WITH_TOKEN_3"
+#define FLEET_TOKEN_4 "REPLACE_WITH_TOKEN_4"
+#define FLEET_TOKEN_5 "REPLACE_WITH_TOKEN_5"
+#define FLEET_TOKEN_6 "REPLACE_WITH_TOKEN_6"
+#define FLEET_TOKEN_7 "REPLACE_WITH_TOKEN_7"
+#define FLEET_TOKEN_8 "REPLACE_WITH_TOKEN_8"
+#define FLEET_TOKEN_9 "REPLACE_WITH_TOKEN_9"
+#define FLEET_TOKEN_10 "REPLACE_WITH_TOKEN_10"
 
 // ---- Network & API -------------------------------------------------------
 // Production:
@@ -54,7 +70,6 @@ struct FleetDevice {
   const char* token;      // paste from platform UI
 };
 
-// Tokens: set FLEET_TOKEN_1..10 in secrets.h (from secrets.h.example).
 static FleetDevice kFleet[] = {
   { "88d6da44-3a99-4373-94c7-9d1d1aa40be7", "machine-01", FLEET_TOKEN_1 },
   { "ff13ef77-56f0-4805-b865-2495ffd49734", "machine-02", FLEET_TOKEN_2 },

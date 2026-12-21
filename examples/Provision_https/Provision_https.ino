@@ -4,7 +4,7 @@
 // Preferred factory path. See README.md in this folder.
 //
 // 1. Tenant: Devices → Provisioning key → Generate (+ Name prefix / Default profile).
-// 2. secrets.h: PROVISION_KEY + PROVISION_SECRET (same on all units).
+// 2. credentials at top of sketch: PROVISION_KEY + PROVISION_SECRET (same on all units).
 // 3. Flash this sketch on every board.
 // 4. First air: POST /api/v1/devices/provision with hardwareId.
 //    Platform creates device (plan/license limit), returns deviceToken → NVS.
@@ -22,7 +22,24 @@
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <AutoconnectoIsrgRoots.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+// See README.md in this folder for the full fleet workflow.
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+// Devices → Provisioning key (same values on every board for this tenant).
+#define PROVISION_KEY "apk_replace_me"
+#define PROVISION_SECRET "aps_replace_me"
+// Production default. Override for local / E2E API host if needed.
+#define PROVISION_API_BASE "https://api.autoconnecto.in"
+// Optional. Empty = esp32-<chip mac> from eFuse.
+#define HARDWARE_ID ""
+// Optional. Empty = tenant Name prefix (meter001…) or full hardwareId.
+// Do not set a fixed DEVICE_NAME in shared fleet firmware — names must be unique.
+#define DEVICE_NAME ""
+#define DEVICE_TYPE "default"
+// Optional. Empty = tenant Default profile, else platform Default.
+// Must match an existing profile name in the tenant if set.
+#define PROFILE_NAME ""
 
 Preferences prefs;
 

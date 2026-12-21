@@ -20,7 +20,7 @@ Set **Name prefix** and **Default profile** once under **Devices → Provisionin
 1. In the app: **Devices → Provisioning key → Generate**. Copy the secret once (shown only then).
 2. Set **Default profile** and **Name prefix** (e.g. `meter`) if you want sequential names.
 3. Unlock **Allow auto-provision** if it was locked.
-4. Flash this sketch (same `secrets.h`) on every unit.
+4. Flash this sketch (with your `PROVISION_KEY` and `PROVISION_SECRET` at the top of `Provision_https.ino`) on every unit.
 5. Power on with Wi‑Fi. Serial shows `[PROV] success` (never prints the token or secret).
 6. Confirm the new device on **Devices** (name/profile as above).
 7. Copy the token from NVS into an MQTT example (`BasicTelemetry_mqtt`, etc.), or read it in a follow-on sketch from Preferences namespace `ac_prov`, key `deviceToken`.
@@ -29,12 +29,12 @@ Set **Name prefix** and **Default profile** once under **Devices → Provisionin
 ## Arduino / PlatformIO
 
 1. Install **AutoconnectoSDK** (brings `AutoconnectoIsrgRoots.h` for Let’s Encrypt).
-2. Copy `secrets.h.example` → `secrets.h`.
-3. Set `WIFI_SSID`, `WIFI_PASSWORD`, `PROVISION_KEY`, `PROVISION_SECRET`.
+2. Open `Provision_https.ino`.
+3. Set `WIFI_SSID`, `WIFI_PASSWORD`, `PROVISION_KEY`, and `PROVISION_SECRET` at the top of the sketch.
 4. Leave optional fields empty for fleet flash (`HARDWARE_ID`, `DEVICE_NAME`, `PROFILE_NAME`).
 5. Upload `Provision_https.ino` to ESP32.
 
-## `secrets.h` fields
+## Credential fields (top of `Provision_https.ino`)
 
 | Macro | Required | Purpose |
 |-------|----------|---------|

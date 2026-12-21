@@ -17,7 +17,9 @@
 // =============================================================
 
 #include <AutoconnectoSDK.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define LTE_APN "YOUR_CARRIER_APN"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 
 AutoconnectoSDK sdk;
 

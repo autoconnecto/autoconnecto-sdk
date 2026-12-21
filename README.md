@@ -6,7 +6,7 @@
 - [Arduino Library Manager](https://docs.arduino.cc/libraries/autoconnectosdk/): search **AutoconnectoSDK**
 - [PlatformIO Registry](https://registry.platformio.org/libraries/autoconnecto/AutoconnectoSDK): `lib_deps = autoconnecto/AutoconnectoSDK`
 
-**Version:** 1.8.10  
+**Version:** 1.8.13  
 **Platform:** Autoconnecto IoT (cloud app tracks separately, e.g. Platform 2.0.x)  
 **Tested board:** ESP32 (ESP32 Arduino core). This is the only architecture in `library.properties`. HTTPS example sketches for ESP8266 and Pico W exist in the repo but have not been run on those boards.
 **Transport:** MQTT over WSS (primary) / MQTTS (fallback). Standalone examples also cover **HTTPS** and **CoAPS** (not inside the Arduino class).  
@@ -202,7 +202,7 @@ void setup() {
   config.mqttHost        = "mqtt.autoconnecto.in";
   config.mqttPort        = 8883;
   config.wssPort         = 8084;
-  config.deviceToken     = DEVICE_TOKEN; // from secrets.h (see secrets.h.example)
+  config.deviceToken     = "YOUR_DEVICE_TOKEN"; // set at the top of your sketch
   config.enableWS        = true;
   config.enableMQTT      = true;
   config.allowInsecureTLS = false;
@@ -392,7 +392,7 @@ See **[CONNECTIVITY.md](CONNECTIVITY.md)** for HTTP batch, gateway relay, generi
 
 **Matching dashboards:** many sketches have a Solution titled **`SDK - <example folder>`**. Search Solutions for `SDK`.
 
-**Credentials:** every sketch folder has `secrets.h.example` → copy to `secrets.h` (gitignored). Never commit secrets.
+**Credentials:** edit the `#define WIFI_SSID`, `#define WIFI_PASSWORD`, and `#define DEVICE_TOKEN` lines right at the top of each `.ino` sketch (no separate `secrets.h` file required). Never commit real credentials.
 
 **Alignment:** [`EXAMPLES_MATRIX.md`](EXAMPLES_MATRIX.md) · **ESP-IDF:** [`extras/esp-idf/`](extras/esp-idf/README.md) · **STM32:** [`extras/stm32/`](extras/stm32/README.md)
 

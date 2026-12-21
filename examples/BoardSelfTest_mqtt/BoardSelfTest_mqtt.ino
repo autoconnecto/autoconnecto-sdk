@@ -10,14 +10,16 @@
 // Wi‑Fi rejoin + MQTT CONNECTED (SDK auto-recovery). Optional:
 // RPC drop_network for a short Wi‑Fi drop without touching the router.
 //
-// Credentials: copy secrets.h.example → secrets.h (gitignored).
 // =============================================================
 
 #include <WiFi.h>
 #include <AutoconnectoSDK.h>
 #include <OtaUpdate.h>
 #include <ArduinoJson.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 
 AutoconnectoSDK sdk;
 AutoconnectoOta ota;

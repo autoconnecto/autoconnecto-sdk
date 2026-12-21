@@ -13,7 +13,7 @@ ESP32 CoAPS (DTLS PSK) telemetry example for Autoconnecto.
 
 1. Create a device in the app.
 2. **Check connectivity → CoAP → Reveal PSK** (identity + 32-char hex key).
-3. Copy `secrets.h.example` → `secrets.h` (gitignored). Fill Wi‑Fi + PSK fields.
+3. Edit `WIFI_SSID`, `WIFI_PASSWORD`, `DEVICE_TOKEN`, and the `COAPS_PSK_*` lines at the top of `BasicTelemetry_coaps.ino`.
 4. Flash `esp32:esp32:esp32`.
 
 Serial success looks like: `[COAPS] reply code=2.04` then `telemetry ok=1`.

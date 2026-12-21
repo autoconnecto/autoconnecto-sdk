@@ -12,7 +12,6 @@
 // or SwitchControl_mqtt. For a fuller HTTP switch panel see
 // SwitchControl_http.
 //
-// Copy secrets.h.example → secrets.h before flashing.
 // =============================================================
 
 #ifndef USE_INSECURE_TLS_DEBUG
@@ -25,7 +24,10 @@
 #include <ArduinoJson.h>
 #include <math.h>
 #include <AutoconnectoIsrgRoots.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 
 static const char* API_HOST = "api.autoconnecto.in";
 static const unsigned long POLL_MS = 2000;

@@ -9,7 +9,6 @@
 // SETUP
 //   1. Create a device in the app.
 //   2. Check connectivity → CoAP → Reveal PSK (identity + hex key).
-//   3. Copy secrets.h.example → secrets.h and fill Wi‑Fi + PSK.
 //   4. Flash this sketch (esp32:esp32:esp32).
 //
 // PATH
@@ -30,7 +29,23 @@
 #include <mbedtls/ssl_ciphersuites.h>
 #include <mbedtls/net_sockets.h>
 
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+//
+// CoAPS uses a DTLS PSK from Check connectivity → Reveal PSK
+// (not the device access token). Prefer UDP 5686 (DTLS 1.2 CCM_8)
+// on ESP32 Arduino; UDP 5684 is DTLS 1.3 (lemon-tls).
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+// Optional: used only if you POST to /devices/<token>/telemetry.
+// Prefer /devices/me/telemetry with the PSK identity.
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
+#define COAPS_HOST "api.autoconnecto.in"
+// 5686 = DTLS 1.2 CCM_8 companion (ESP32-friendly)
+// 5684 = DTLS 1.3 external PSK (preferred when the stack supports it)
+#define COAPS_PORT 5686
+#define COAPS_PSK_IDENTITY "YOUR_DEVICE_ID"
+// 32 hex chars = 16 bytes
+#define COAPS_PSK_HEX "0123456789abcdef0123456789abcdef"
 
 #ifndef COAPS_HOST
 #define COAPS_HOST "api.autoconnecto.in"

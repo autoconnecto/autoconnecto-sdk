@@ -12,7 +12,10 @@
 
 #include <WiFi.h>
 #include <HTTPClient.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define CLAIM_CODE "acc_replace_me"
 
 const char *API_BASE = "https://api.autoconnecto.in";
 

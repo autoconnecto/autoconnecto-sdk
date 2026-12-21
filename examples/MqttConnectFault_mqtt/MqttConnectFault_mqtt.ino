@@ -18,7 +18,10 @@
 // =============================================================
 
 #include <AutoconnectoSDK.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "your-ssid"
+#define WIFI_PASSWORD "your-password"
+#define DEVICE_TOKEN "your-device-token"
 
 AutoconnectoSDK sdk;
 

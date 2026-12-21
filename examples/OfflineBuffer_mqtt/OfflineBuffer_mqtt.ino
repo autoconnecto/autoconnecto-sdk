@@ -8,13 +8,15 @@
 // The SDK also rejoins Wi‑Fi after repeated MQTT failures so
 // the outage ends without a manual reset (BOARD_VERIFY B8).
 //
-// Copy secrets.h.example → secrets.h before flashing.
 // =============================================================
 
 #include <LittleFS.h>
 #include <time.h>
 #include <AutoconnectoSDK.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 
 AutoconnectoSDK sdk;
 

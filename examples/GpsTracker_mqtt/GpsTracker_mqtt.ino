@@ -8,12 +8,14 @@
 // updateFix() body with a real GPS module when you have one.
 // Keep sdk.loop() running so MQTT recovers after a Wi‑Fi flap.
 //
-// Copy secrets.h.example → secrets.h before flashing.
 // =============================================================
 
 #include <AutoconnectoSDK.h>
 #include <math.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 
 AutoconnectoSDK sdk;
 

@@ -5,7 +5,6 @@
 // set the device's inactivity timeout above SLEEP_SEC so the
 // platform does not flap INACTIVE while the MCU sleeps.
 //
-// Copy secrets.h.example → secrets.h before flashing.
 // =============================================================
 
 #include <WiFi.h>
@@ -13,7 +12,11 @@
 #include <HTTPClient.h>
 #include <esp_sleep.h>
 #include <AutoconnectoIsrgRoots.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
+#define SLEEP_SEC 300
 
 void goToSleep() {
   Serial.printf("[SLEEP] %d s\n", (int)SLEEP_SEC);

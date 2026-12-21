@@ -19,7 +19,10 @@
 #include <ArduinoJson.h>
 #include <time.h>
 #include <AutoconnectoIsrgRoots.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define DEVICE_TOKEN "YOUR_DEVICE_TOKEN"
 static const char* API_HOST = "api.autoconnecto.in";
 static const int COMMAND_PIN = 2;
 

@@ -4,6 +4,11 @@ This repository ships the **Autoconnecto Arduino SDK** (`src/`, `examples/`), an
 
 Library Manager users receive tagged releases (`vX.Y.Z`) of the Arduino library. Python and Raspberry Pi examples track the same git history.
 
+## v1.8.13
+
+- Self-contained example sketches: removed `secrets.h` / `secrets.h.example` completely across all 38 `.ino` examples and inlined `WIFI_SSID`, `WIFI_PASSWORD`, and `DEVICE_TOKEN` (plus sketch-specific defines) directly at the top of each `.ino` so every example opens and compiles on the first click in Arduino IDE.
+- Documented built-in TLS trust roots (`AutoconnectoIsrgRoots.h` → `AUTOCONNECTO_ROOT_CA`) directly in onboarding and SDK guides.
+
 ## Unreleased
 
 - `extras/esp-idf/`: ESP-IDF examples (separate from Arduino) — `basic_telemetry_mqtt`, `attributes_health_mqtt`, `basic_telemetry_https`. Same topics/HTTPS path as Arduino. Documented in root `README.md`. Code review + static only — not board-verified.

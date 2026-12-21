@@ -3,7 +3,6 @@
 //
 // Replaces examples/esp32-claim (plain http, not board-verified).
 // 1. Mint a claim code in the platform.
-// 2. Flash this sketch with CLAIM_CODE in secrets.h.
 // 3. Someone claims the code in the UI.
 // 4. Device polls HTTPS handoff until it receives deviceToken,
 //    stores it in NVS (Preferences), then you can switch to MQTT.
@@ -21,7 +20,10 @@
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <AutoconnectoIsrgRoots.h>
-#include "secrets.h"
+// ---- Enter your Wi-Fi / device credentials below ----
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define CLAIM_CODE "acc_replace_me"
 
 Preferences prefs;
 
