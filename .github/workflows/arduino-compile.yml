@@ -7,7 +7,37 @@ on:
     branches: [main, master]
 
 jobs:
+  clean-room-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify examples require zero local secrets or missing headers
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          examples = pathlib.Path("examples")
+          src = pathlib.Path("src")
+          errors = []
+          for ino in sorted(examples.rglob("*.ino")):
+              text = ino.read_text(encoding="utf-8", errors="ignore")
+              if "secrets.h" in text:
+                  errors.append(f"{ino}: references secrets.h")
+              for m in re.finditer(r'^\s*#include\s+"([^"]+)"', text, re.M):
+                  inc = m.group(1)
+                  if not ((ino.parent / inc).exists() or (src / inc).exists()):
+                      errors.append(f"{ino}: missing quoted header {inc}")
+          if list(examples.rglob("secrets.h*")):
+              errors.append("Found secrets.h* file under examples/")
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"Clean-room header check passed across {len(list(examples.rglob('*.ino')))} sketches.")
+          PY
+
   compile:
+    needs: clean-room-check
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -35,23 +65,43 @@ jobs:
           - fqbn: esp32:esp32:esp32
             core: "3.3.2"
             sketches: |
-              - examples/BasicTelemetry_mqtt
-              - examples/BasicTelemetry_http
-              - examples/SwitchControl_mqtt
-              - examples/SwitchControl_http
-              - examples/RPCCommands_mqtt
-              - examples/RPCCommands_http
-              - examples/AllFunctionTest_mqtt
               - examples/AllFunctionTest_http
+              - examples/AllFunctionTest_lte_ppp_mqtt
+              - examples/AllFunctionTest_mqtt
+              - examples/Attributes_ClientVsShared_mqtt
+              - examples/Attributes_RestoreOnBoot_mqtt
+              - examples/BasicTelemetry_coaps
+              - examples/BasicTelemetry_http
+              - examples/BasicTelemetry_lte_ppp_mqtt
+              - examples/BasicTelemetry_mqtt
+              - examples/BoardSelfTest_mqtt
+              - examples/Claim_https
+              - examples/ClimateFleet_mqtt
+              - examples/DeepSleep_http
+              - examples/EnergyFleet_mqtt
+              - examples/esp32-claim
+              - examples/FleetSimulator_10_machines_http
+              - examples/GatewayRelay_http
               - examples/Generator_Monitoring_mqtt
+              - examples/GpsTracker_mqtt
+              - examples/HttpControlPoll_http
               - examples/Machine_Runtime_mqtt
+              - examples/MqttConnectFault_mqtt
+              - examples/OfflineBuffer_mqtt
+              - examples/OtaFirmwareUpdate_mqtt
+              - examples/OtaHealthCheck_mqtt
+              - examples/OtaSoftwareUpdate_mqtt
+              - examples/Provision_https
+              - examples/RPCCommands_http
+              - examples/RPCCommands_mqtt
+              - examples/SwitchControl_http
+              - examples/SwitchControl_mqtt
               - examples/TelemetryBatch_http
               - examples/TelemetryBatch_mqtt
               - examples/WatchdogReconnect_mqtt
-              - examples/OtaFirmwareUpdate_mqtt
-              - examples/OtaSoftwareUpdate_mqtt
-              - examples/BasicTelemetry_lte_ppp_mqtt
-              - examples/AllFunctionTest_lte_ppp_mqtt
+              - examples/WebFlasher_Starter
+              - examples/WidgetCoverage_mqtt
+              - examples/WifiJoinStrongest_mqtt
           - fqbn: esp32:esp32:esp32
             core: "4.0.0"
             sketches: |
@@ -73,14 +123,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # secrets.h is gitignored; sketches #include it. Seed from *.example for CI.
-      - name: Seed example secrets.h from secrets.h.example
-        run: |
-          set -euo pipefail
-          while IFS= read -r -d '' example; do
-            cp -f "$example" "$(dirname "$example")/secrets.h"
-          done < <(find examples -name 'secrets.h.example' -print0)
-
       - name: Compile sketches (${{ matrix.fqbn }} core ${{ matrix.core }})
         uses: arduino/compile-sketches@v1
         with:
@@ -96,17 +138,11 @@ jobs:
           enable-warnings-report: true
 
   esp8266:
+    needs: clean-room-check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Seed example secrets.h from secrets.h.example
-        run: |
-          set -euo pipefail
-          while IFS= read -r -d '' example; do
-            cp -f "$example" "$(dirname "$example")/secrets.h"
-          done < <(find examples -name 'secrets.h.example' -print0)
 
       - name: Compile ESP8266 HTTPS sketch
         uses: arduino/compile-sketches@v1
@@ -123,17 +159,11 @@ jobs:
           enable-warnings-report: true
 
   pico-w:
+    needs: clean-room-check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Seed example secrets.h from secrets.h.example
-        run: |
-          set -euo pipefail
-          while IFS= read -r -d '' example; do
-            cp -f "$example" "$(dirname "$example")/secrets.h"
-          done < <(find examples -name 'secrets.h.example' -print0)
 
       - name: Compile Pico W HTTPS sketch
         uses: arduino/compile-sketches@v1
