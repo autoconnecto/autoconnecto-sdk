@@ -232,6 +232,10 @@ void setup() {
 }
 
 void loop() {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  }
+
   const unsigned long now = millis();
   if (now - lastSendMs < TELEMETRY_INTERVAL_MS) {
     delay(50);

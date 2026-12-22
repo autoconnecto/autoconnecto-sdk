@@ -6,7 +6,7 @@
 - [Arduino Library Manager](https://docs.arduino.cc/libraries/autoconnectosdk/): search **AutoconnectoSDK**
 - [PlatformIO Registry](https://registry.platformio.org/libraries/autoconnecto/AutoconnectoSDK): `lib_deps = autoconnecto/AutoconnectoSDK`
 
-**Version:** 1.8.13  
+**Version:** 1.8.14  
 **Platform:** Autoconnecto IoT (cloud app tracks separately, e.g. Platform 2.0.x)  
 **Tested board:** ESP32 (ESP32 Arduino core). This is the only architecture in `library.properties`. HTTPS example sketches for ESP8266 and Pico W exist in the repo but have not been run on those boards.
 **Transport:** MQTT over WSS (primary) / MQTTS (fallback). Standalone examples also cover **HTTPS** and **CoAPS** (not inside the Arduino class).  
@@ -475,7 +475,7 @@ Posts multiple samples in one request to `POST /api/v1/{token}/telemetry/batch` 
 
 ### `BoardSelfTest_mqtt`
 - `examples/BoardSelfTest_mqtt/BoardSelfTest_mqtt.ino`
-- Board verify sketch: shared/client attrs echo, RPC replies, OTA state lines, forced reconnect (`drop_network`), router outage recovery (BOARD_VERIFY **B8**). Serial tags: `[ATTR]`, `[RPC]`, `[TEL]`, `[NET]`, `[OTA-STATE]`.
+- Board verify sketch: shared/client attrs echo, RPC replies, OTA state lines, forced reconnect (`drop_network`), router outage recovery (BOARD_VERIFY **B8**). Serial tags: `[ATTR]`, `[RPC]`, `[TEL]`, `[NET]`, `[OTA-STATE]`. `drop_network` ACKs, drops Wi-Fi for 20 s, then connects again if the link is down. HTTP examples do the same in `loop()`: if not connected, connect. MQTT examples recover in `sdk.loop()`.
 
 ### `OfflineBuffer_mqtt`
 - `examples/OfflineBuffer_mqtt/OfflineBuffer_mqtt.ino`

@@ -107,6 +107,7 @@ void onRPC(const String& m, JsonObject p) {
     r["success"] = true;
     r["message"] = "dropping wifi 20s";
     sdk.replyRPC(r);
+    Serial.println("[RPC] reply drop_network");
     dropUntil = millis() + 20000;
     return;
   }
@@ -161,21 +162,35 @@ void setup() {
 }
 
 void loop() {
-  if (dropUntil) {
-    if ((long)(dropUntil - millis()) > 0) {
-      if (WiFi.isConnected()) {
-        Serial.println("[NET] test: WiFi.disconnect");
-        WiFi.disconnect();
-      }
-      delay(50);
-      return;
-    }
-    dropUntil = 0;
-    Serial.println("[NET] test: WiFi.reconnect");
-    WiFi.reconnect();
+  bool dropping =
+    dropUntil && (long)(dropUntil - millis()) > 0;
+
+  if (!dropping) {
+    sdk.loop();
+    dropping = dropUntil && (long)(dropUntil - millis()) > 0;
   }
 
-  sdk.loop();
+  if (dropping) {
+    if (WiFi.status() == WL_CONNECTED) {
+      Serial.println("[NET] test: WiFi.disconnect");
+      WiFi.disconnect();
+    }
+    delay(10);
+    return;
+  }
+  if (dropUntil) {
+    dropUntil = 0;
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    static unsigned long lastWifiTry = 0;
+    if (millis() - lastWifiTry > 2000) {
+      lastWifiTry = millis();
+      Serial.println("[NET] WiFi not connected — connecting");
+      WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+    }
+  }
+
   bool wasBusy = ota.isBusy();
   ota.loop();
   if (wasBusy && !ota.isBusy()) sdk.requestSharedAttributes(OTA_KEYS);

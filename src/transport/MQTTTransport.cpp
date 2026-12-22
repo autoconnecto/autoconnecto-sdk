@@ -690,10 +690,15 @@ bool MQTTTransport::sendRPCResponse(
     topic("rpc/response/") +
     lastRPCRequestId;
 
-  return publish(
+  const bool ok = publish(
     responseTopic,
     payload
   );
+  if (ok) {
+    lastCompletedRPCRequestId = lastRPCRequestId;
+    lastRPCResponsePayload = payload;
+  }
+  return ok;
 }
 // =========================================
 // RPC CALLBACK
@@ -1127,6 +1132,17 @@ void MQTTTransport::mqttEventHandler(
             topicStr.substring(
               idx + 1
             );
+        }
+
+        // QoS1 can redeliver the same request after a drop.
+        // Replay the stored ACK and do not run the handler again.
+        if (
+          lastRPCRequestId.length() &&
+          lastRPCRequestId == lastCompletedRPCRequestId &&
+          lastRPCResponsePayload.length()
+        ) {
+          sendRPCResponse(lastRPCResponsePayload);
+          break;
         }
 
         if (_rpcCb) {

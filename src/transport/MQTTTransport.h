@@ -206,6 +206,12 @@ private:
   String lastRPCRequestId =
     "";
 
+  String lastCompletedRPCRequestId =
+    "";
+
+  String lastRPCResponsePayload =
+    "";
+
   // =========================================
   // INTERNALS
   // =========================================

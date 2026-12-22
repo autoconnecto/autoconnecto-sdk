@@ -26,6 +26,9 @@ void setup() {
 }
 
 void loop() {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  }
   HTTPClient http;
   http.begin(String(API_BASE) + "/api/v1/device-claims/handoff");
   http.addHeader("Content-Type", "application/json");

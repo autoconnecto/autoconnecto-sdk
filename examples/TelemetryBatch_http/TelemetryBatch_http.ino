@@ -75,6 +75,10 @@ void setup() {
 }
 
 void loop() {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  }
+
   unsigned long now = millis();
   if (now - lastBatch < 30000) {
     delay(50);

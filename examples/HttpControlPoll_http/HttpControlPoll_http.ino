@@ -148,6 +148,10 @@ unsigned long lastPoll = 0;
 unsigned long lastTel = 0;
 
 void loop() {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  }
+
   if (WiFi.status() == WL_CONNECTED && millis() - lastPoll >= POLL_MS) {
     lastPoll = millis();
     pollShared();

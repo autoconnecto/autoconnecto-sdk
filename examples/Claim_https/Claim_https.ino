@@ -111,6 +111,9 @@ void loop() {
     delay(60000);
     return;
   }
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  }
   if (WiFi.status() == WL_CONNECTED) {
     if (handoffOnce()) {
       Serial.println("[CLAIM] success — stop polling");
