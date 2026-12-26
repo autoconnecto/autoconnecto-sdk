@@ -147,8 +147,13 @@ void setup() {
     Serial.printf("[OTA-STATE] %s=%s\n", sk, st);
     JsonDocument d;
     d[sk] = st;
-    d["sw_title"] = t;
-    d["sw_version"] = v;
+    if (sk && strncmp(sk, "fw_", 3) == 0) {
+      d["fw_title"] = t;
+      d["fw_version"] = v;
+    } else {
+      d["sw_title"] = t;
+      d["sw_version"] = v;
+    }
     return sdk.sendClientAttributes(d);
   });
 

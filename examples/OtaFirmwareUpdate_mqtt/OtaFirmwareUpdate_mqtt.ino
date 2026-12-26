@@ -16,8 +16,8 @@
 //   begin() copies handlers into the MQTT transport. (SDK 1.7.57+
 //   also re-applies handlers registered after begin.)
 //   ESP32-C3 (Arduino-ESP32 4.x): pick Tools → Partition Scheme →
-//   Huge APP (3MB No OTA/1MB SPIFFS) or the sketch can exceed the
-//   default ~1.25MB app slot with TLS + OTA.
+//   Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS) so TLS + OTA fit
+//   and dual OTA app slots exist (never pick "Huge APP — No OTA").
 // =============================================================
 
 #include <AutoconnectoSDK.h>

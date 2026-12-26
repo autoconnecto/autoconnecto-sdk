@@ -76,17 +76,17 @@ This is what makes Autoconnecto different from a plain MQTT broker:
 
 ```
 Dashboard user changes Switch widget
-        ?
-Platform writes shared attribute  ?  device/token/attributes/shared
-        ?
+        ↓
+Platform writes shared attribute  →  devices/<token>/attributes/shared
+        ↓
 Device receives it via onAttributeUpdate()
-        ?
+        ↓
 Device applies value to hardware (relay ON/OFF)
-        ?
-Device sends client attribute confirmation  ?  device/token/attributes/client
-        ?
+        ↓
+Device sends client attribute confirmation  →  devices/<token>/attributes/client
+        ↓
 Platform stores client attribute
-        ?
+        ↓
 Dashboard reads client attribute - confirms hardware state
 ```
 
@@ -102,15 +102,15 @@ After a power cycle, the dashboard stays aligned with the hardware because share
 Download from [arduino.cc](https://www.arduino.cc/en/software). Version 2.x recommended.
 
 ### ESP32 Board Support
-In Arduino IDE: **File ? Preferences ? Additional boards manager URLs**, add:
+In Arduino IDE: **File → Preferences → Additional boards manager URLs**, add:
 ```
 https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 ```
-Then: **Tools ? Board ? Boards Manager** ? search `esp32` ? install **esp32 by Espressif Systems**.
+Then: **Tools → Board → Boards Manager** → search `esp32` → install **esp32 by Espressif Systems**.
 
 ### Required libraries
 
-Install from **Sketch ? Include Library ? Manage Libraries**:
+Install from **Sketch → Include Library → Manage Libraries**:
 
 | Library | Author | Purpose |
 |---------|--------|---------|
